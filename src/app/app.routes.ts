@@ -3,9 +3,6 @@ import { Routes } from '@angular/router';
 import { authChildGuard, publicOnlyChildGuard } from './core/auth/auth.guard';
 import { AuthLayout } from './layouts/auth-layout/auth-layout';
 import { ProtectedLayout } from './layouts/protected-layout/protected-layout';
-import { Home } from './pages/home/home';
-import { Login } from './pages/login/login';
-import { Register } from './pages/register/register';
 
 export const routes: Routes = [
   {
@@ -20,11 +17,11 @@ export const routes: Routes = [
     children: [
       {
         path: 'login',
-        component: Login,
+        loadComponent: () => import('./pages/login/login').then((m) => m.Login),
       },
       {
         path: 'register',
-        component: Register,
+        loadComponent: () => import('./pages/register/register').then((m) => m.Register),
       },
     ],
   },
@@ -35,7 +32,19 @@ export const routes: Routes = [
     children: [
       {
         path: 'home',
-        component: Home,
+        loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+      },
+      {
+        path: 'search',
+        loadComponent: () => import('./pages/search/search').then((m) => m.Search),
+      },
+      {
+        path: 'profile',
+        loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
+      },
+      {
+        path: 'profile/:id',
+        loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
       },
     ],
   },
