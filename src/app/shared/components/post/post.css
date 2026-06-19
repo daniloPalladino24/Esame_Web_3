@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.post-card {
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.post-avatar {
+  background-color: #f1f5f9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+}
+
+.post-avatar img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.post-avatar mat-icon {
+  color: #94a3b8;
+}
+
+.author-link {
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.author-link:hover {
+  text-decoration: underline;
+}
+
+.post-actions-top {
+  margin-left: auto;
+}
+
+.post-content {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.post-image-container {
+  margin-top: 1rem;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.post-image {
+  object-fit: cover;
+}
+
+.post-actions-bottom {
+  padding-top: 0;
+  padding-bottom: 0.5rem;
+}
