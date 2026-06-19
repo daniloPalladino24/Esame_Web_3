@@ -2,13 +2,17 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, OnDestroy } from '@
 import { ActivatedRoute } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Subscription } from 'rxjs';
+import { firstValueFrom, Subscription } from 'rxjs';
 
 import { ProfileService } from './profile.service';
+import { UsersApiService } from '../../core/api/users-api.service';
+import { PostsApiService } from '../../core/api/posts-api.service';
+import { PostComponent } from '../../shared/components/post/post';
+import { UserPublic } from '../../core/api/models/user.types';
 
 @Component({
   selector: 'app-profile',
-  imports: [MatButtonModule, MatIconModule],
+  imports: [MatButtonModule, MatIconModule, PostComponent],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
   providers: [ProfileService],
@@ -17,6 +21,8 @@ import { ProfileService } from './profile.service';
 export class Profile implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly profileService = inject(ProfileService);
+  private readonly usersApi = inject(UsersApiService);
+  private readonly postsApi = inject(PostsApiService);
 
   protected readonly profileData = this.profileService.data;
   protected readonly isLoading = this.profileService.isLoading;
@@ -40,5 +46,65 @@ export class Profile implements OnInit, OnDestroy {
   protected reloadProfile(): void {
     const userId = this.route.snapshot.paramMap.get('id');
     this.profileService.loadProfile(userId || undefined);
+  }
+
+  protected openEditDialog(): void {
+    // Da implementare nel Commit 13
+  }
+
+  protected async toggleFollow(): Promise<void> {
+    const data = this.profileData();
+    if (!data || data.isMe) return;
+
+    const user = data.user as UserPublic;
+    const isFollowing = user.isFollowing;
+
+    // Aggiornamento ottimistico
+    this.profileService.updateLocalFollowing(!isFollowing);
+
+    try {
+      if (isFollowing) {
+        await firstValueFrom(this.usersApi.unfollow(user.id));
+      } else {
+        await firstValueFrom(this.usersApi.follow(user.id));
+      }
+    } catch (error) {
+      // Rollback
+      this.profileService.updateLocalFollowing(isFollowing);
+      console.error('Errore durante il follow/unfollow', error);
+    }
+  }
+
+  protected async onPostDeleted(postId: string): Promise<void> {
+    try {
+      await firstValueFrom(this.postsApi.remove(postId));
+      this.profileService.removePost(postId);
+    } catch (error) {
+      console.error('Errore durante l\'eliminazione del post', error);
+    }
+  }
+
+  protected async onLikeToggled(postId: string): Promise<void> {
+    const data = this.profileData();
+    if (!data) return;
+
+    const post = data.posts.find(p => p.id === postId);
+    if (!post) return;
+
+    const wasLiked = post.isLiked;
+    const newLikesCount = wasLiked ? post.likesCount - 1 : post.likesCount + 1;
+
+    this.profileService.updatePost(postId, { isLiked: !wasLiked, likesCount: newLikesCount });
+
+    try {
+      if (wasLiked) {
+        await firstValueFrom(this.postsApi.unlike(postId));
+      } else {
+        await firstValueFrom(this.postsApi.like(postId));
+      }
+    } catch (error) {
+      this.profileService.updatePost(postId, { isLiked: wasLiked, likesCount: post.likesCount });
+      console.error('Errore durante il like/unlike del post', error);
+    }
   }
 }

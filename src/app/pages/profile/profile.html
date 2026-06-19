@@ -1,9 +1,69 @@
 <section class="profile-page">
-  @if (isLoading()) {
-    <p>Caricamento profilo...</p>
-  } @else if (error()) {
-    <p>Errore: {{ error() }}</p>
-  } @else if (profileData(); as data) {
-    <h1>{{ data.user.firstName }} {{ data.user.lastName }}</h1>
+  @if (isLoading() && !profileData()) {
+  <div class="loading-state">
+    <p>Caricamento profilo in corso...</p>
+  </div>
+  }
+
+  @if (error()) {
+  <div class="error-state">
+    <p>{{ error() }}</p>
+    <button mat-button (click)="reloadProfile()">Riprova</button>
+  </div>
+  }
+
+  @if (profileData(); as data) {
+  <div class="profile-header">
+    <div class="profile-avatar-container">
+      @if (data.user.avatarUrl) {
+      <img [src]="data.user.avatarUrl" alt="Avatar" class="profile-avatar-img" />
+      } @else {
+      <div class="profile-avatar-placeholder">
+        <mat-icon>person</mat-icon>
+      </div>
+      }
+    </div>
+
+    <div class="profile-info">
+      <h1>{{ data.user.firstName }} {{ data.user.lastName }}</h1>
+      <p class="profile-bio">{{ data.user.bio || 'Nessuna bio' }}</p>
+      
+      <div class="profile-stats">
+        <span><strong>{{ data.user.followersCount }}</strong> Follower</span>
+        <span><strong>{{ data.user.followingCount }}</strong> Seguiti</span>
+      </div>
+
+      <div class="profile-actions">
+        @if (data.isMe) {
+        <button mat-stroked-button color="primary" (click)="openEditDialog()">
+          Modifica Profilo
+        </button>
+        } @else {
+        <button mat-flat-button [color]="$any(data.user).isFollowing ? 'warn' : 'primary'" (click)="toggleFollow()">
+          {{ $any(data.user).isFollowing ? 'Smetti di seguire' : 'Segui' }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-posts">
+    <h2>Post ({{ data.posts.length }})</h2>
+    
+    @if (data.posts.length === 0) {
+    <p class="empty-state">Nessun post da mostrare.</p>
+    } @else {
+    <div class="posts-list">
+      @for (post of data.posts; track post.id) {
+      <app-post 
+        [post]="post" 
+        [currentUserId]="data.isMe ? data.user.id : null"
+        (likeToggled)="onLikeToggled($event)"
+        (deleted)="onPostDeleted($event)">
+      </app-post>
+      }
+    </div>
+    }
+  </div>
   }
 </section>
