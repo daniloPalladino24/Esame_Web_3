@@ -1,7 +1,11 @@
 <mat-card class="post-card">
   <mat-card-header>
     <div mat-card-avatar class="post-avatar">
+      @if (post().author.avatarUrl) {
+      <img [ngSrc]="post().author.avatarUrl!" alt="Avatar di {{ post().author.firstName }}" width="40" height="40" />
+      } @else {
       <mat-icon>person</mat-icon>
+      }
     </div>
     <mat-card-title>
       <a [routerLink]="['/profile', post().author.id]" class="author-link">
@@ -21,6 +25,11 @@
 
   <mat-card-content class="post-content">
     <p>{{ post().text }}</p>
+    @if (post().imageUrl) {
+    <div class="post-image-container">
+      <img [ngSrc]="post().imageUrl!" alt="Immagine del post" fill class="post-image" />
+    </div>
+    }
   </mat-card-content>
 
   <mat-card-actions class="post-actions-bottom">
