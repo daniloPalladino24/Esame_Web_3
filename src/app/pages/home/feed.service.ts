@@ -39,4 +39,14 @@ export class FeedService {
         this.postsState.set(posts);
       });
   }
+
+  removePost(postId: string): void {
+    this.postsState.update((posts) => posts.filter((p) => p.id !== postId));
+  }
+
+  updatePost(postId: string, changes: Partial<Post>): void {
+    this.postsState.update((posts) =>
+      posts.map((p) => (p.id === postId ? { ...p, ...changes } : p)),
+    );
+  }
 }
