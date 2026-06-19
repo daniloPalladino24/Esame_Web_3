@@ -1,11 +1,32 @@
 <mat-card class="post-card">
   <mat-card-header>
+    <div mat-card-avatar class="post-avatar">
+      <mat-icon>person</mat-icon>
+    </div>
     <mat-card-title>
-      {{ post().author.firstName }} {{ post().author.lastName }}
+      <a [routerLink]="['/profile', post().author.id]" class="author-link">
+        {{ post().author.firstName }} {{ post().author.lastName }}
+      </a>
     </mat-card-title>
+    <mat-card-subtitle>{{ post().createdAt | date:'short' }}</mat-card-subtitle>
+    
+    @if (currentUserId() === post().author.id) {
+    <div class="post-actions-top">
+      <button mat-icon-button color="warn" (click)="onDeleteClick()" aria-label="Elimina post">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+    }
   </mat-card-header>
 
   <mat-card-content class="post-content">
     <p>{{ post().text }}</p>
   </mat-card-content>
+
+  <mat-card-actions class="post-actions-bottom">
+    <button mat-button (click)="onLikeClick()" [color]="post().isLiked ? 'primary' : ''">
+      <mat-icon>{{ post().isLiked ? 'favorite' : 'favorite_border' }}</mat-icon>
+      {{ post().likesCount }} {{ post().likesCount === 1 ? 'Like' : 'Likes' }}
+    </button>
+  </mat-card-actions>
 </mat-card>
