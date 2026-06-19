@@ -49,7 +49,9 @@ export class EditProfileDialog {
 
   protected readonly form = form(
     this.model,
-    () => {}, // Nessuna validazione obbligatoria per bio
+    () => {
+      // Nessuna validazione obbligatoria per bio
+    },
     {
       submission: {
         action: async () => {
