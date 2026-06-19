@@ -1,0 +1,62 @@
+<mat-card class="create-post-card">
+  <form [formRoot]="form" class="create-post-form">
+    <mat-card-content>
+      <div class="input-container">
+        <textarea
+          matInput
+          placeholder="A cosa stai pensando?"
+          rows="3"
+          [formField]="form.text"
+          [class.is-invalid]="form.text().touched() && form.text().invalid()"
+          [attr.aria-invalid]="form.text().touched() && form.text().invalid() ? 'true' : null"
+        ></textarea>
+        @if (form.text().touched() && form.text().invalid()) {
+        <div class="field-errors">
+          @for (error of form.text().errors(); track error) {
+          <p class="inline-error" role="alert">{{ error.message }}</p>
+          }
+        </div>
+        }
+      </div>
+
+      @if (selectedImageUrl(); as previewUrl) {
+      <div class="image-preview-container">
+        <img [src]="previewUrl" alt="Anteprima immagine" class="image-preview" />
+        <button mat-icon-button color="warn" class="remove-image-btn" type="button" (click)="removeImage()" aria-label="Rimuovi immagine">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      }
+
+      @if (fileError()) {
+      <div class="field-errors">
+        <p class="inline-error" role="alert">{{ fileError() }}</p>
+      </div>
+      }
+
+      @if (form().errors().length) {
+      <div class="field-errors">
+        @for (error of form().errors(); track error) {
+        <p class="inline-error" role="alert">{{ error.message }}</p>
+        }
+      </div>
+      }
+    </mat-card-content>
+
+    <mat-card-actions class="create-post-actions">
+      <input type="file" #fileInput accept="image/*" style="display: none" (change)="onImageSelected($event)" />
+      <button mat-icon-button type="button" color="primary" (click)="fileInput.click()" aria-label="Aggiungi immagine">
+        <mat-icon>image</mat-icon>
+      </button>
+
+      <button mat-flat-button color="primary" type="submit" [disabled]="form().submitting() || uploading()">
+        @if (form().submitting() || uploading()) {
+          <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+          Pubblicazione...
+        } @else {
+          Pubblica
+        }
+      </button>
+    </mat-card-actions>
+  </form>
+</mat-card>
