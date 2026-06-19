@@ -24,10 +24,12 @@ export class Profile implements OnInit, OnDestroy {
   private readonly usersApi = inject(UsersApiService);
   private readonly postsApi = inject(PostsApiService);
 
+  // Read-only signals representing the state of the active profile
   protected readonly profileData = this.profileService.data;
   protected readonly isLoading = this.profileService.isLoading;
   protected readonly error = this.profileService.error;
 
+  // Subscription reference to watch path changes (e.g. self-profile vs other user profiles)
   private routeSub!: Subscription;
 
   ngOnInit(): void {
