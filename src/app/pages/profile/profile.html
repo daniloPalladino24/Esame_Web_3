@@ -1,0 +1,9 @@
+<section class="profile-page">
+  @if (isLoading()) {
+    <p>Caricamento profilo...</p>
+  } @else if (error()) {
+    <p>Errore: {{ error() }}</p>
+  } @else if (profileData(); as data) {
+    <h1>{{ data.user.firstName }} {{ data.user.lastName }}</h1>
+  }
+</section>
