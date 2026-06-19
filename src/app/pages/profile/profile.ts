@@ -2,12 +2,14 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, OnDestroy } from '@
 import { ActivatedRoute } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom, Subscription } from 'rxjs';
 
 import { ProfileService } from './profile.service';
 import { UsersApiService } from '../../core/api/users-api.service';
 import { PostsApiService } from '../../core/api/posts-api.service';
 import { PostComponent } from '../../shared/components/post/post';
+import { EditProfileDialog } from './edit-profile-dialog/edit-profile-dialog';
 import { UserPublic } from '../../core/api/models/user.types';
 
 @Component({
@@ -23,6 +25,7 @@ export class Profile implements OnInit, OnDestroy {
   private readonly profileService = inject(ProfileService);
   private readonly usersApi = inject(UsersApiService);
   private readonly postsApi = inject(PostsApiService);
+  private readonly dialog = inject(MatDialog);
 
   // Read-only signals representing the state of the active profile
   protected readonly profileData = this.profileService.data;
@@ -51,7 +54,19 @@ export class Profile implements OnInit, OnDestroy {
   }
 
   protected openEditDialog(): void {
-    // Da implementare nel Commit 13
+    const data = this.profileData();
+    if (!data || !data.isMe) return;
+
+    const dialogRef = this.dialog.open(EditProfileDialog, {
+      width: '500px',
+      data: data.user
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.profileService.updateLocalUser(result);
+      }
+    });
   }
 
   protected async toggleFollow(): Promise<void> {

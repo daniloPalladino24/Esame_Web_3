@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>Modifica Profilo</h2>
+
+<mat-dialog-content>
+  <form [formRoot]="form" class="edit-profile-form">
+    <div class="avatar-section">
+      <div class="avatar-preview">
+        @if (selectedAvatarUrl(); as url) {
+        <img [src]="url" alt="Anteprima avatar" />
+        } @else {
+        <mat-icon>person</mat-icon>
+        }
+      </div>
+      
+      <div class="avatar-actions">
+        <input type="file" #fileInput accept="image/*" style="display: none" (change)="onAvatarSelected($event)" />
+        <button mat-stroked-button type="button" (click)="fileInput.click()">Cambia Foto</button>
+        @if (selectedAvatarUrl()) {
+        <button mat-icon-button color="warn" type="button" (click)="removeAvatar()" aria-label="Rimuovi foto">
+          <mat-icon>delete</mat-icon>
+        </button>
+        }
+      </div>
+    </div>
+
+    @if (fileError()) {
+    <p class="inline-error" role="alert">{{ fileError() }}</p>
+    }
+
+    <div class="input-container">
+      <mat-label>Bio</mat-label>
+      <textarea
+        matInput
+        placeholder="Scrivi qualcosa su di te..."
+        rows="4"
+        [formField]="form.bio"
+        [class.is-invalid]="form.bio().touched() && form.bio().invalid()"
+      ></textarea>
+    </div>
+
+    @if (form().errors().length) {
+    <div class="form-errors">
+      @for (error of form().errors(); track error) {
+      <p class="inline-error" role="alert">{{ error.message }}</p>
+      }
+    </div>
+    }
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="close()" type="button" [disabled]="form().submitting() || uploading()">Annulla</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="form().submitting() || uploading()">
+      @if (form().submitting() || uploading()) {
+        <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+        Salvataggio...
+      } @else {
+        Salva modifiche
+      }
+    </button>
+  </mat-dialog-actions>
+  </form>
+</mat-dialog-content>
