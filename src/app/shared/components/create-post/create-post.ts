@@ -78,7 +78,7 @@ export class CreatePostComponent {
             );
 
             this.postCreated.emit();
-            this.form().reset();
+            this.form().reset({ text: '' });
             this.removeImage();
 
             return;
@@ -120,6 +120,7 @@ export class CreatePostComponent {
     this.selectedImage.set(file);
     this.selectedImageUrl.set(URL.createObjectURL(file));
     this.fileError.set(null);
+    input.value = '';
   }
 
   protected removeImage(): void {

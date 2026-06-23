@@ -4,7 +4,7 @@ Client per il social network **UniBook**, sviluppato come applicazione Angular s
 
 ---
 
-## 🛠️ Tecnologie Utilizzate
+## Tecnologie Utilizzate
 
 1. **Angular (v21+)**: Utilizzo esclusivo di Standalone Components e architettura a componenti atomici e focalizzati.
 2. **Angular Material (v21+) & Angular CDK**: Adozione della libreria di componenti UI per la realizzazione di interfacce accessibili, moduli di input, card e finestre modali di dialogo.
@@ -14,7 +14,7 @@ Client per il social network **UniBook**, sviluppato come applicazione Angular s
 
 ---
 
-## 🚀 Funzionalità Implementate
+## Funzionalità Implementate
 
 ### 1. Libreria UI & Layout Principale (Angular Material)
 - Adozione completa di **Angular Material** (`MatCardModule`, `MatButtonModule`, `MatIconModule`, `MatInputModule`, `MatDialogModule`, `MatListModule`).
@@ -57,7 +57,7 @@ Client per il social network **UniBook**, sviluppato come applicazione Angular s
 
 ---
 
-## 📂 Struttura del Progetto
+## Struttura del Progetto
 
 ```
 src/
@@ -81,7 +81,7 @@ src/
 
 ---
 
-## 🚦 Comandi Utili
+## Comandi Utili
 
 ### Installazione Dipendenze
 ```bash
@@ -112,7 +112,7 @@ Genera i file compilati e ottimizzati nella cartella `dist/unibook-client`.
 
 ---
 
-## 🛡️ Rispetto dei Requisiti di Sviluppo
+## Rispetto dei Requisiti di Sviluppo
 - **Nessuna Direttiva ngClass / ngStyle**: Gestione delle classi e degli stili condizionali tramite i class binding nativi di Angular (es. `[class.is-invalid]`).
 - **Nessun Decoratore Forbidden**: Zero usi di `@Input`, `@Output`, `@HostBinding`, o `@HostListener`, sostituiti dalle funzioni native equivalenti `input()`, `output()` e dall'oggetto `host` nella definizione del componente.
 - **Strict TypeScript & Accessibilità WCAG AA**: Utilizzo costante dei tipi forti (zero `any`), gestione corretta del focus, etichette semantiche ed attributi ARIA per garantire la rispondenza alle verifiche di accessibilità (AXE checks superati).
